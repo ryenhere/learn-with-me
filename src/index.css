@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #f0f5ff;
+  --color-brand-100: #e0ebff;
+  --color-brand-200: #b8d4fe;
+  --color-brand-300: #85b8fd;
+  --color-brand-400: #4a93fa;
+  --color-brand-500: #1e6ef5;
+  --color-brand-600: #1557d8;
+  --color-brand-700: #1248b5;
+  --color-brand-800: #143c93;
+  --color-brand-900: #163579;
+
+  --color-accent-50: #fdf4ff;
+  --color-accent-100: #fae8ff;
+  --color-accent-200: #f5d0fe;
+  --color-accent-300: #f0abfc;
+  --color-accent-400: #e879f9;
+  --color-accent-500: #d946ef;
+  --color-accent-600: #c026d3;
+  --color-accent-700: #a21caf;
+  --color-accent-800: #86198f;
+  --color-accent-900: #701a75;
+
+  --color-surface: #f8fafc;
+  --color-card: #ffffff;
+  --color-border: #e2e8f0;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+body {
+  @apply bg-surface text-slate-800 antialiased;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.glass {
+  @apply bg-white/80 backdrop-blur-lg border border-white/40 shadow-sm;
+}
+
+.glass-card {
+  @apply bg-white/90 backdrop-blur-md border border-brand-100/50 shadow-md rounded-2xl;
+}
+
+.gradient-text {
+  @apply bg-gradient-to-r from-brand-600 to-accent-600 bg-clip-text text-transparent;
+}
+
+.gradient-btn {
+  @apply bg-gradient-to-r from-brand-500 to-brand-700 text-white shadow-md shadow-brand-200 hover:shadow-lg hover:shadow-brand-300 transition-all duration-200;
+}
+
+.card-hover {
+  @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1 hover:border-brand-200;
+}
+
+.animate-in {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.typing-dot:nth-child(1) { animation: typing 1.4s infinite 0s; }
+.typing-dot:nth-child(2) { animation: typing 1.4s infinite 0.2s; }
+.typing-dot:nth-child(3) { animation: typing 1.4s infinite 0.4s; }
+@keyframes typing {
+  0% { opacity: 0.4; }
+  20% { opacity: 1; }
+  100% { opacity: 0.4; }
+}
+
+/* ═══════════════════════════════════════════
+   PREMIUM VISUAL SYSTEM
+   ═══════════════════════════════════════════ */
+
+@layer utilities {
+  /* ── Premium glassmorphism ── */
+  .glass-premium {
+    @apply bg-white/[0.04] backdrop-blur-2xl border border-white/[0.10] shadow-[0_8px_32px_rgba(0,0,0,0.06)];
+  }
+  .glass-glow {
+    @apply bg-white/[0.05] backdrop-blur-xl border border-brand-300/20 shadow-[0_0_30px_rgba(30,110,245,0.06)];
+  }
+
+  /* ── Aurora gradients ── */
+  .bg-aurora {
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(30,110,245,0.12), transparent),
+      radial-gradient(ellipse 60% 50% at 80% 80%, rgba(217,70,239,0.06), transparent),
+      radial-gradient(ellipse 50% 40% at 20% 20%, rgba(30,110,245,0.04), transparent),
+      linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  }
+
+  /* ── Floating ── */
+  .animate-float { animation: float 6s ease-in-out infinite; }
+  .animate-float-slow { animation: float 8s ease-in-out infinite; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+
+  /* ── Shine sweep button ── */
+  .shine {
+    position: relative;
+    overflow: hidden;
+  }
+  .shine::after {
+    content: '';
+    position: absolute;
+    top: -50%; left: -75%;
+    width: 50%; height: 200%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    transform: skewX(-20deg);
+    transition: none;
+  }
+  .shine:hover::after {
+    left: 125%;
+    transition: left 0.6s ease;
+  }
+
+  /* ── Glow pulse ── */
+  .glow-pulse {
+    box-shadow: 0 0 20px rgba(30,110,245,0.12), 0 0 60px rgba(30,110,245,0.04);
+    animation: glowPulse 3s ease-in-out infinite;
+  }
+  @keyframes glowPulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(30,110,245,0.12), 0 0 60px rgba(30,110,245,0.04); }
+    50% { box-shadow: 0 0 30px rgba(30,110,245,0.22), 0 0 80px rgba(30,110,245,0.08); }
+  }
+
+  /* ── Magnetic hover ── */
+  .magnetic {
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .magnetic:hover { transform: scale(1.03); }
+  .magnetic:active { transform: scale(0.98); }
+
+  /* ── Staggered children ── */
+  .stagger-fade > * {
+    opacity: 0;
+    animation: fadeInUp 0.6s ease forwards;
+  }
+  .stagger-fade > *:nth-child(1) { animation-delay: 0s; }
+  .stagger-fade > *:nth-child(2) { animation-delay: 0.08s; }
+  .stagger-fade > *:nth-child(3) { animation-delay: 0.16s; }
+  .stagger-fade > *:nth-child(4) { animation-delay: 0.24s; }
+  .stagger-fade > *:nth-child(5) { animation-delay: 0.32s; }
+  .stagger-fade > *:nth-child(6) { animation-delay: 0.40s; }
+
+  /* ── Skeleton shimmer ── */
+  .skeleton {
+    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* ── Card 3D tilt ── */
+  .card-tilt {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .card-tilt:hover {
+    transform: translateY(-4px) rotateX(1deg) rotateY(-0.5deg);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.06), 0 0 0 1px rgba(30,110,245,0.06);
+  }
+
+  /* ── Reveal on scroll (manually trigger via IntersectionObserver) ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

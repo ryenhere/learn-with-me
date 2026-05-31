@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /checkout
+Disallow: /settings
+
+Sitemap: https://learningwithme.ai/sitemap.xml
